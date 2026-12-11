@@ -7,7 +7,7 @@ Lab build: [kubernetes-kubeadm-proxmox-lab](https://github.com/farhanahad016/kub
 
 ## Progress (cluster c1: 1 control plane, 2 workers)
 
-- [x] 1.29 → 1.30
+- [x] [1.29 → 1.30](Hand%20Notes/Hand%20Note%20Upgarde%20to%201.29%20%E2%86%92%201.30.md)
 - [ ] 1.30 → 1.31
 - [ ] 1.31 → 1.32
 - [ ] 1.32 → 1.33
