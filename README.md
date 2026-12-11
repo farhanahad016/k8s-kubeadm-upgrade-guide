@@ -7,7 +7,7 @@ Lab build: [kubernetes-kubeadm-proxmox-lab](https://github.com/farhanahad016/kub
 
 ## Progress (cluster c1: 1 control plane, 2 workers)
 
-- [x] [1.29 → 1.30](Hand%20Notes/Hand%20Note%20Upgarde%20to%201.29%20%E2%86%92%201.30.md)
+- [x] 1.29 → 1.30
 - [ ] 1.30 → 1.31
 - [ ] 1.31 → 1.32
 - [ ] 1.32 → 1.33
@@ -15,6 +15,7 @@ Lab build: [kubernetes-kubeadm-proxmox-lab](https://github.com/farhanahad016/kub
 - [ ] 1.34 → 1.35 (check cgroup v2 first)
 - [ ] 1.35 → 1.36 (move to containerd 2.x first)
 - [ ] 1.36 → 1.37
+📂 [All hand notes](Hand%20Notes)
 
 ![c1 on v1.30.14](images/c1-nodes-v1.30.png)
 
