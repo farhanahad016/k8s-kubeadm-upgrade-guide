@@ -7,9 +7,9 @@ Lab build: [kubernetes-kubeadm-proxmox-lab](https://github.com/farhanahad016/kub
 
 ## Progress (cluster c1: 1 control plane, 2 workers)
 
-- [x] 1.29 → 1.30
-- [ ] 1.30 → 1.31
-- [ ] 1.31 → 1.32
+- [x] 1.29 → 1.30 (Here I did the everything manually, Go through this to understand how everything works)
+- [x] 1.30 → 1.31 (Here I made a script from the steps I did manually before, Go through this to save time)
+- [x] 1.31 → 1.32
 - [ ] 1.32 → 1.33
 - [ ] 1.33 → 1.34
 - [ ] 1.34 → 1.35 (check cgroup v2 first)
@@ -19,6 +19,11 @@ Lab build: [kubernetes-kubeadm-proxmox-lab](https://github.com/farhanahad016/kub
 📂 [All hand notes](Hand%20Notes)
 
 ![c1 on v1.30.14](images/c1-nodes-v1.30.png)
+
+## For Automation 
+* Go through how we upgraded from 1.30 -> 1.31
+![Automating c1 on v1.31.14](images/Automating-Upgrade-1.png)
+![Automating c1 on v1.32.14](images/Automating-Upgrade-2.png)
 
 ## Rules
 
