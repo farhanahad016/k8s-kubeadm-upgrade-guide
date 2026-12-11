@@ -1,0 +1,7 @@
+*.conf
+*.db
+*.key
+*.crt
+*.pem
+etcd-backups/
+kubeconfig*
