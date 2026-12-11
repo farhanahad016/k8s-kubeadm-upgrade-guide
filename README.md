@@ -15,6 +15,7 @@ Lab build: [kubernetes-kubeadm-proxmox-lab](https://github.com/farhanahad016/kub
 - [ ] 1.34 → 1.35 (check cgroup v2 first)
 - [ ] 1.35 → 1.36 (move to containerd 2.x first)
 - [ ] 1.36 → 1.37
+
 📂 [All hand notes](Hand%20Notes)
 
 ![c1 on v1.30.14](images/c1-nodes-v1.30.png)
