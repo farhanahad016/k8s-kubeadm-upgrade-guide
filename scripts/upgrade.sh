@@ -43,6 +43,17 @@ backup() {
   cp -a /etc/kubernetes "$dir/kubernetes-$stamp"
 }
 
+# Wait until the API server answers (it restarts after "kubeadm upgrade apply").
+wait_api() {
+  local i
+  for i in {1..60}; do
+    kubectl get --raw /readyz >/dev/null 2>&1 && return 0
+    echo "Waiting for API server... ($i/60)"
+    sleep 5
+  done
+  die "API server not ready after 5 minutes"
+}
+
 finish_node() {
   kubectl uncordon "$1"
   kubectl wait --for=condition=Ready "node/$1" --timeout=300s
@@ -57,6 +68,7 @@ upgrade_cp() {
   install_kubeadm "$TARGET"
   kubeadm upgrade plan
   kubeadm upgrade apply "v${VERSION%-*}" -y
+  wait_api
   kubectl drain "$CP" --ignore-daemonsets --delete-emptydir-data
   install_kubelet
   finish_node "$CP"
@@ -64,6 +76,7 @@ upgrade_cp() {
 
 upgrade_worker() {
   local node=$1 ip script
+  wait_api
   ip=$(kubectl get node "$node" -o jsonpath='{.status.addresses[?(@.type=="InternalIP")].address}')
   ssh -o BatchMode=yes "root@$ip" true || die "Cannot SSH to $node ($ip)"
   kubectl drain "$node" --ignore-daemonsets --delete-emptydir-data

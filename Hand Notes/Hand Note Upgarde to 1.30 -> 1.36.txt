@@ -1,1 +1,36 @@
-Upcoming....
+Previously we did upgrade k8s manually every step. 
+Now we will automate the whole things. 
+
+Perquisite: 
+1. We need key-based ssh authentication from working machine to control plane (For file copy SCP purpose)
+2. We need key-based authentication from control plane to all the worker node (This is mandatory for script to run properly)
+
+1. From working machine
+# ssh-keygen
+# ssh-copy-id root@192.168.0.51
+# scp scripts/upgrade.sh root@192.168.0.51:/root/
+
+2. Now from control plane
+# ssh-keygen
+# ssh-copy-id root@192.168.0.52
+# ssh-copy-id root@192.168.0.53
+
+
+4. Some mandatory checking:
+*** If you are going from 1.34 → 1.35: check cgroup v2
+# stat -fc %T /sys/fs/cgroup
+-> cgroup2fs means you're on v2, so carry on.
+-> tmpfs means v1. Switch that node to v2 first
+
+*** If you are going from 1.35 → 1.36: move to containerd 2.x
+# containerd --version
+-> 2.x means you're fine.
+-> 1.x means you should upgrade containerd first
+
+5. Now run (NOTE: Don't run the script without doing all the prerequisites!) 
+# ./upgrade.sh
+
+Just follow along with what scripts want, your upgrade will be as smooth as butter. 
+My personal recommendation is using script 1st you choose -> just upgrade the cluster only. Then run the script again & choose -> cluster with all nodes. 
+
+*** Note: if anytime script fails -> Re-run the script, it will handle fail-over without any issues. 

@@ -1,4 +1,4 @@
-# Kubernetes Upgrade Guide (kubeadm, v1.29 → v1.37)
+# Kubernetes Upgrade Guide (kubeadm, v1.29 → v1.36)
 
 Step-by-step upgrade of my kubeadm home lab on Proxmox VE, one minor version at a time.
 Lab build: [kubernetes-kubeadm-proxmox-lab](https://github.com/farhanahad016/kubernetes-kubeadm-proxmox-lab)
@@ -7,23 +7,34 @@ Lab build: [kubernetes-kubeadm-proxmox-lab](https://github.com/farhanahad016/kub
 
 ## Progress (cluster c1: 1 control plane, 2 workers)
 
-- [x] 1.29 → 1.30 (Here I did the everything manually, Go through this to understand how everything works)
-- [x] 1.30 → 1.31 (Here I made a script from the steps I did manually before, Go through this to save time)
+- [x] [1.29 → 1.30](Hand%20Notes): done fully by hand, so start here to understand how everything works
+- [x] 1.30 → 1.31: first run of the [upgrade script](scripts/upgrade.sh), built from the manual steps, which saves time
 - [x] 1.31 → 1.32
-- [ ] 1.32 → 1.33
-- [ ] 1.33 → 1.34
-- [ ] 1.34 → 1.35 (check cgroup v2 first)
-- [ ] 1.35 → 1.36 (move to containerd 2.x first)
-- [ ] 1.36 → 1.37
+- [x] 1.32 → 1.33
+- [x] 1.33 → 1.34
+- [x] 1.34 → 1.35 (check cgroup v2 first)
+- [x] 1.35 → 1.36 (move to containerd 2.x first)
+- [ ] 1.36 → 1.37 (planned): postponed on purpose. I'll run a real application on the cluster first, then upgrade to see what can go wrong in production. 
 
 📂 [All hand notes](Hand%20Notes)
 
-![c1 on v1.30.14](images/c1-nodes-v1.30.png)
+## Automation
 
-## For Automation 
-* Go through how we upgraded from 1.30 -> 1.31
-![Automating c1 on v1.31.14](images/Automating-Upgrade-1.png)
-![Automating c1 on v1.32.14](images/Automating-Upgrade-2.png)
+How the script upgraded the cluster:
+
+1. 1.30 → 1.31
+
+![Automating c1 on v1.31](images/Automating-Upgrade-1.png)
+
+2. Result on 1.32
+
+![Automating c1 on v1.32](images/Automating-Upgrade-2.png)
+
+3. Finally on 1.36
+
+![Automating c1 on v1.36](images/Automating-Upgrade-3.png)
+
+> **Note:** Run the script only after finishing the [prerequisites]((Hand%20Notes)).
 
 ## Rules
 
